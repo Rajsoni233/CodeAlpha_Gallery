@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+    <h1 class="title">Image Gallery</h1>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+        <button onclick="filterImages('all')">All</button>
+        <button onclick="filterImages('nature')">Nature</button>
+        <button onclick="filterImages('travel')">Travel</button>
+        <button onclick="filterImages('animals')">Animals</button>
+    </div>
+
+    <!-- Image Gallery Grid -->
+    <div class="gallery">
+        
+        <!-- AUTO GENERATED IMAGES -->
+   <script>
+    const categories = ["nature"];  // all images belong to nature
+
+    for(let i = 1; i <= 24; i++){
+        document.write(`
+            <div class="img-box nature all">
+                <img src="images/download${i}.jpg" 
+                     alt="Image ${i}" 
+                     onclick="openLightbox('nature', ${i})">
+            </div>
+        `);
+    }
+</script>
+
+
+
+<script>
+    const travelCategory = "travel";
+
+    for(let i = 1; i <= 10; i++){
+        document.write(`
+            <div class="img-box ${travelCategory}">
+                <img src="images/${i}.jpg" alt="Travel Image ${i}" onclick="openLightbox('travel', ${i})">
+            </div>
+        `);
+    }
+</script>
+
+<script>
+    const animalCategory = "animals";
+
+    for(let i = 1; i <= 10; i++){
+        document.write(`
+            <div class="img-box ${animalCategory}">
+                <img src="images/a${i}.jpg" alt="Animal Image ${i}" onclick="openLightbox('animals', ${i})">
+            </div>
+        `);
+    }
+</script>
+
+
+
+
+    </div>
+
+    <!-- Lightbox Popup -->
+    <div id="lightbox" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" class="lightbox-img">
+        <button class="prev" onclick="prevImage()">&#10094;</button>
+        <button class="next" onclick="nextImage()">&#10095;</button>
+    </div>
+
+    <script src="gallery.js"></script>
+</body>
+</html>
